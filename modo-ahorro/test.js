@@ -125,6 +125,6 @@ JG.iniciar({
       (hayMejor ? '<p class="muted" style="margin-top:12px;font-size:15px">Lo que mejor llevas: <b style="color:var(--texto)">' + mejor.nombre + '</b>. ' + MEJOR[mejor.id] + '</p>' : '') + '</div>' +
       (senales.length || R.temp === 'baja' ? '<div class="res-bloque"><h3>Tu cuerpo te está avisando</h3><p class="muted">' + (R.temp === 'baja' ? 'Tu temperatura al despertar está por debajo de 36,5 °C: es una de las señales más claras de un metabolismo que ahorra energía. ' : '') + (senales.length ? (R.temp === 'baja' ? 'Además marcas ' : 'Marcas ') + senales.length + (senales.length === 1 ? ' señal típica' : ' señales típicas') + ' del modo ahorro: frío, cansancio, bajones, antojo de dulce… No son casualidad.' : '') + '</p></div>' : '') +
       '<div class="res-bloque"><h3>Qué hacer</h3>' + JG.acciones(acc) + '</div>';
-    return {html: html, resumen: resumen, puntuacion: nivel, extra: {areas: pts, senales: senales, temp: R.temp || null}};
+    return {html: html, resumen: resumen, puntuacion: nivel, peor: peor ? peor.nombre : null, extra: {areas: pts, senales: senales, temp: R.temp || null}};
   }
 });

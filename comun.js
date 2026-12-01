@@ -7,7 +7,8 @@ var JG = (function(){
   var CONFIG = {
     WHATSAPP: '34624993458',                 // tu número de WhatsApp (con prefijo, sin +)
     SUPA_URL: 'https://yrklbjiitlrbapdyvyzc.supabase.co',
-    SUPA_KEY: 'sb_publishable_7jJtQUKGTmTiT2xnNefgJA_LVx8WJ8n' // clave pública (solo permite AÑADIR datos)
+    SUPA_KEY: 'sb_publishable_7jJtQUKGTmTiT2xnNefgJA_LVx8WJ8n', // clave pública (solo permite AÑADIR datos)
+    AVISO_URL: 'https://telegram-bot.tareas-ccc827.workers.dev/lead' // robot de Telegram: manda a Joan la ficha de cada test (1/12/2026)
   };
   var FREQ = [['0','Nunca'],['1','A veces'],['2','Casi siempre'],['3','Siempre']];
   var NS = 'ns';
@@ -35,6 +36,15 @@ var JG = (function(){
       datos: d.datos || {}
     });
   }
+  /* Aviso al momento a Telegram (tema «Leads de tests»), con la ficha para el setting.
+     text/plain para que el navegador no pida permiso antes (sin «preflight»). Si falla, no pasa nada: ya está guardado. */
+  function avisar(d){
+    try{
+      fetch(CONFIG.AVISO_URL, {method: 'POST', keepalive: true, headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(d)}).catch(function(){});
+    }catch(e){}
+  }
+  function origen(){ try { return (new URLSearchParams(location.search).get('o') || '').slice(0, 20) || null; } catch(e){ return null; } }
+
   function evento(recurso, ev){ return enviar('recursos_eventos', {recurso: recurso, evento: ev}); }
 
   function urlWhatsApp(texto){ return 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(texto); }
@@ -155,6 +165,9 @@ var JG = (function(){
       return;
     }
     var ciegos = puntosCiegos();
+    avisar({recurso: T.recurso, test: T.nombre, nombre: L.nombre, contacto: L.contacto || null, email: L.email || null, origen: origen(),
+      resultado: res.resumen, ciegos: ciegos.map(function(c){ return c[0]; }), respuestas: respuestasTexto(), apertura: apertura(res),
+      prueba: location.hostname !== 'recursos.joangarciacoaching.com'});
     guardar({recurso: T.recurso, nombre: L.nombre, contacto: L.contacto || null, resultado: res.resumen, puntuacion: res.puntuacion, datos: {respuestas: R, ciegos: ciegos.map(function(c){ return c[0]; }), extra: res.extra || null, email: L.email || null}});
     var mensaje = 'Hola Joan, soy ' + L.nombre + '. He hecho tu ' + T.nombre + '. ' + res.resumen + (ciegos.length ? ' No sé: ' + ciegos.map(function(c){ return c[2] || c[0].toLowerCase(); }).join(', ') + '.' : '') + ' ¿Por dónde empiezo?';
     var html = res.html + (ciegos.length ? bloqueCiegos(ciegos) : '') + cta({mensaje: mensaje});
@@ -163,6 +176,43 @@ var JG = (function(){
       $('resultado').innerHTML = html + '<button class="btn btn-sec" style="margin-top:14px" onclick="location.reload()">↺ Repetir</button>';
       mostrar('resultado');
     }, 2200);
+  }
+
+  /* Las respuestas en texto («pregunta → lo que eligió»), para la ficha de Telegram */
+  function limpio(t){ return String(t == null ? '' : t).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); }
+  function respuestasTexto(){
+    var out = [];
+    T.paginas.forEach(function(p){ visibles(p).forEach(function(q){
+      var v = R[q.id], txt = null;
+      if(R[q.id + '_ns'] === NS || v === NS) txt = 'No lo sé';
+      else if(q.tipo === 'datos'){
+        var d = v || {};
+        var partes = q.campos.filter(function(c){ return d[c.id] != null; }).map(function(c){ return limpio(c.label) + ' ' + d[c.id]; });
+        txt = partes.length ? partes.join(', ') : null;
+      } else if(v != null){
+        var ops = q.tipo === 'freq' ? FREQ : (q.ops || []);
+        var nombreDe = function(id){ var o = ops.filter(function(x){ return x[0] === id; })[0]; return o ? limpio(o[1]) : id; };
+        txt = Array.isArray(v) ? (v.length ? v.map(nombreDe).join('; ') : null) : nombreDe(v);
+      }
+      if(txt) out.push(limpio(q.t) + ' → ' + txt);
+    }); });
+    return out;
+  }
+
+  /* Primer mensaje para abrirle por Instagram: una sola pregunta de A o B, sin vender (reglas de setting) */
+  function apertura(res){
+    var n = L.nombre ? ' ' + String(L.nombre).split(' ')[0] : '';
+    var peor = res.peor ? String(res.peor).toLowerCase() : null;
+    var base = '¡Muy buenas' + n + '! He visto tu ' + T.nombre + '. ';
+    var A = {
+      'modo-ahorro': (peor ? 'Lo que más te está frenando es ' + peor + '. ' : '') + 'Cuéntame, ¿lo notas más en la energía del día a día o en que la barriga no se mueve?',
+      'testosterona': (peor ? 'Lo que más te está bajando la testosterona es ' + peor + '. ' : '') + 'Cuéntame, ¿lo hiciste porque te notas sin energía últimamente o más por curiosidad?',
+      'calculadora-metabolismo': 'Cuéntame, ¿la hiciste porque comes poco y aun así no bajas, o más por curiosidad?',
+      'despensa': 'Cuéntame, ¿te salieron muchas cosas para cambiar o ibas bastante bien?',
+      'entreno': 'Cuéntame, ¿ahora mismo entrenas más días de los que te salen o menos?',
+      'barriga': 'Cuéntame, ¿la notas más hinchada al final del día o ya desde que te levantas?'
+    };
+    return base + (A[T.recurso] || 'Cuéntame, ¿lo hiciste porque te notas a medio gas últimamente o más por curiosidad?');
   }
 
   function puntosCiegos(){

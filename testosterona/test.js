@@ -97,6 +97,6 @@ JG.iniciar({
       '<div class="res-bloque"><h3>Tus hábitos, área por área</h3><div class="barras">' + barras + '</div></div>' +
       '<div class="res-bloque"><h3>Lo que más te está bajando la testosterona</h3>' + JG.lista(errores) + '</div>' +
       '<div class="res-bloque"><h3>Por dónde empezar</h3>' + JG.acciones(prio) + '</div>';
-    return {html: html, resumen: resumen, puntuacion: pts, extra: {areas: a, senales: senales, analitica: R.analitica || null}};
+    return {html: html, resumen: resumen, puntuacion: pts, peor: orden.length && a[orden[0]].pct > 0 ? AREAS[orden[0]].nombre : null, extra: {areas: a, senales: senales, analitica: R.analitica || null}};
   }
 });
