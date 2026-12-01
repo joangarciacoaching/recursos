@@ -1,7 +1,7 @@
 /* Motor común de los recursos de Joan García · Fuerte Sin Estrés (v2)
    - Test por páginas (un bloque por página), sin preguntas obligatorias salvo las marcadas.
    - «No lo sé» cuenta como información: sale en «Tus puntos ciegos».
-   - Sin pedir datos de contacto: pantalla «Tu resultado está listo» y un único botón de WhatsApp con el diagnóstico escrito.
+   - Antes del resultado pide el nombre (obligatorio, 1/12/2026) y, opcionales, WhatsApp y correo; después, un único botón de WhatsApp con el diagnóstico escrito.
    - Guarda cada resultado y cada inicio para el resumen diario. */
 var JG = (function(){
   var CONFIG = {
@@ -48,7 +48,8 @@ var JG = (function(){
   }
 
   /* ---------- Motor de tests por páginas ---------- */
-  var T = null, R = {}, pag = 0, empezado = false;
+  var T = null, R = {}, L = {}, pag = 0, empezado = false;
+  try { L = JSON.parse(localStorage.getItem('jg_datos') || '{}') || {}; } catch(e){ L = {}; }
 
   function iniciar(cfg){ T = cfg; }
   function mostrar(id){ ['intro','quiz','cargando','resultado'].forEach(function(s){ var el = $(s); if(el) el.classList.toggle('oculto', s !== id); }); window.scrollTo({top:0, behavior:'smooth'}); }
@@ -109,8 +110,12 @@ var JG = (function(){
   function dato(qid, cid, v){ var d = R[qid] || {}; var n = parseFloat(String(v).replace(',', '.')); d[cid] = isNaN(n) ? null : n; R[qid] = d; }
   function buscar(id){ var r = null; T.paginas.forEach(function(p){ p.preguntas.forEach(function(q){ if(q.id === id) r = q; }); }); return r; }
 
+  function lead(id, v){ L[id] = String(v || '').trim(); try { localStorage.setItem('jg_datos', JSON.stringify(L)); } catch(e){} }
   function siguiente(){
-    if(pag >= T.paginas.length){ return verResultado(); }
+    if(pag >= T.paginas.length){
+      if(!L.nombre || L.nombre.length < 2){ $('error').textContent = 'Escribe tu nombre para ver tu resultado.'; var c = $('l_nombre'); if(c){ c.focus(); c.scrollIntoView({behavior:'smooth', block:'center'}); } return; }
+      return verResultado();
+    }
     var p = T.paginas[pag], falta = null;
     visibles(p).forEach(function(q){
       if(!q.obligatoria || falta) return;
@@ -127,7 +132,13 @@ var JG = (function(){
   function pintarLead(){
     $('paso').textContent = 'Listo';
     $('barra').style.width = '100%';
-    $('pregunta').innerHTML = '<div class="listo"><div class="listo-ico">✓</div><h2>Tu resultado está listo</h2></div>';
+    var campo = function(id, label, tipo, ph, oblig, modo){
+      return '<div class="campo full"><label for="l_' + id + '">' + label + (oblig ? ' <span class="oblig">*</span>' : ' <span class="opc">(opcional)</span>') + '</label>' +
+        '<input id="l_' + id + '" type="' + tipo + '"' + (modo ? ' inputmode="' + modo + '"' : '') + ' autocomplete="' + ({nombre:'given-name', contacto:'tel', email:'email'})[id] + '" placeholder="' + ph + '" value="' + esc(L[id] || '') + '" oninput="JG.lead(\'' + id + '\',this.value)"></div>';
+    };
+    $('pregunta').innerHTML = '<div class="listo"><div class="listo-ico">✓</div><h2>Tu resultado está listo</h2><p class="ayuda" style="margin-top:8px">¿Cómo te llamas? Así sé que es tuyo si me escribes.</p></div>' +
+      '<div class="campos lead">' + campo('nombre', 'Tu nombre', 'text', 'Ej.: Carlos', true) + campo('contacto', 'Tu WhatsApp', 'tel', 'Ej.: 612 345 678', false, 'tel') + campo('email', 'Tu correo', 'email', 'Ej.: carlos@gmail.com', false, 'email') + '</div>' +
+      '<p class="ayuda" style="font-size:13px">Solo lo uso para ver tu resultado si me escribes. No te apunto a nada. <a href="https://joangarciacoaching.com/privacidad/" target="_blank" rel="noopener">Privacidad</a></p>';
     $('siguiente').textContent = 'Ver mi resultado →';
   }
 
@@ -144,8 +155,8 @@ var JG = (function(){
       return;
     }
     var ciegos = puntosCiegos();
-    guardar({recurso: T.recurso, resultado: res.resumen, puntuacion: res.puntuacion, datos: {respuestas: R, ciegos: ciegos.map(function(c){ return c[0]; }), extra: res.extra || null}});
-    var mensaje = 'Hola Joan. He hecho tu ' + T.nombre + '. ' + res.resumen + (ciegos.length ? ' No sé: ' + ciegos.map(function(c){ return c[2] || c[0].toLowerCase(); }).join(', ') + '.' : '') + ' ¿Por dónde empiezo?';
+    guardar({recurso: T.recurso, nombre: L.nombre, contacto: L.contacto || null, resultado: res.resumen, puntuacion: res.puntuacion, datos: {respuestas: R, ciegos: ciegos.map(function(c){ return c[0]; }), extra: res.extra || null, email: L.email || null}});
+    var mensaje = 'Hola Joan, soy ' + L.nombre + '. He hecho tu ' + T.nombre + '. ' + res.resumen + (ciegos.length ? ' No sé: ' + ciegos.map(function(c){ return c[2] || c[0].toLowerCase(); }).join(', ') + '.' : '') + ' ¿Por dónde empiezo?';
     var html = res.html + (ciegos.length ? bloqueCiegos(ciegos) : '') + cta({mensaje: mensaje});
     setTimeout(function(){
       clearInterval(iv);
@@ -182,6 +193,6 @@ var JG = (function(){
   function acciones(items){ return '<ol class="acciones">' + items.map(function(t, k){ return '<li><i>' + (k + 1) + '</i><span>' + t + '</span></li>'; }).join('') + '</ol>'; }
 
   return {CONFIG: CONFIG, FREQ: FREQ, NS: NS, guardar: guardar, evento: evento, cta: cta, urlWhatsApp: urlWhatsApp,
-    iniciar: iniciar, empezar: empezar, elegir: elegir, dato: dato, siguiente: siguiente, atras: atras,
+    iniciar: iniciar, empezar: empezar, lead: lead, elegir: elegir, dato: dato, siguiente: siguiente, atras: atras,
     val: val, anillo: anillo, barra: barra, lista: lista, acciones: acciones, esc: esc};
 })();
