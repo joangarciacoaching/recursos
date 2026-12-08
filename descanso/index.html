@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Por qué te levantas cansado aunque duermas 8 horas? · Test de Joan García</title>
+<meta name="description" content="Test gratuito de 2 minutos: descubre qué te impide descansar aunque duermas 8-9 horas y por dónde empezar.">
+<meta property="og:title" content="¿Por qué te levantas cansado aunque duermas 8 horas?">
+<meta property="og:description" content="Test gratuito de 2 minutos: descubre qué te impide descansar aunque duermas 8-9 horas y por dónde empezar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="logo">joan garcía <b>coaching</b></div></div>
+
+  <section id="intro" class="card intro">
+    <p class="eyebrow">Test gratuito · 2 minutos</p>
+    <h1>¿Por qué te levantas <span>cansado</span> aunque duermas 8 horas?</h1>
+    <p class="sub">Dormir muchas horas no es lo mismo que descansar. En 2 minutos sabrás qué le está quitando la calidad a tu sueño —tu estrés, tu cena, tu luz, tu metabolismo o lo que te despierta sin que te enteres— y por dónde empezar.</p>
+    <div style="margin-bottom:22px"><span class="pill">⏱ 3 bloques · 2 minutos</span><span class="pill">🛌 Sin apps ni relojes</span><span class="pill">✋ Contesta solo lo que sepas</span></div>
+    <button class="btn btn-rojo" onclick="JG.empezar()">Hacer el test →</button>
+  </section>
+
+  <section id="quiz" class="card oculto">
+    <div class="progreso"><div id="barra"></div></div>
+    <div class="paso" id="paso"></div>
+    <div id="pregunta"></div>
+    <div class="error" id="error"></div>
+    <button class="btn btn-rojo" id="siguiente" onclick="JG.siguiente()">Siguiente →</button>
+    <button class="btn btn-sec" id="atras" onclick="JG.atras()">← Atrás</button>
+  </section>
+
+  <section id="cargando" class="card cargando oculto">
+    <div class="spinner"></div>
+    <h2 id="cargaTxt">Analizando tus respuestas…</h2>
+  </section>
+
+  <section id="resultado" class="card oculto"></section>
+
+  <p class="nota">Este test es orientativo y no sustituye a una valoración médica. Si roncas fuerte, te dicen que dejas de respirar o el cansancio no mejora, consúltalo con tu médico.</p>
+</div>
+
+<script src="../comun.js"></script>
+<script src="test.js"></script>
+</body>
+</html>

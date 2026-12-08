@@ -210,7 +210,8 @@ var JG = (function(){
       'calculadora-metabolismo': 'Cuéntame, ¿la hiciste porque comes poco y aun así no bajas, o más por curiosidad?',
       'despensa': 'Cuéntame, ¿te salieron muchas cosas para cambiar o ibas bastante bien?',
       'entreno': 'Cuéntame, ¿ahora mismo entrenas más días de los que te salen o menos?',
-      'barriga': 'Cuéntame, ¿la notas más hinchada al final del día o ya desde que te levantas?'
+      'barriga': 'Cuéntame, ¿la notas más hinchada al final del día o ya desde que te levantas?',
+      'descanso': (peor ? 'Lo que más te quita descanso es: ' + peor + '. ' : '') + 'Cuéntame, ¿te cuesta más dormirte o te despiertas de madrugada?'
     };
     return base + (A[T.recurso] || 'Cuéntame, ¿lo hiciste porque te notas a medio gas últimamente o más por curiosidad?');
   }
