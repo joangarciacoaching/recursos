@@ -51,10 +51,10 @@ var JG = (function(){
 
   /* Bloque final: un único botón de WhatsApp */
   function cta(o){
-    return '<div class="cta"><h3>¿Quieres que revise tu caso?</h3>' +
-      '<p>Mándame tu resultado y te digo por dónde empezar.</p>' +
-      '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + urlWhatsApp(o.mensaje) + '">Envíame tu resultado por WhatsApp →</a>' +
-      '<small>Se abre WhatsApp con tu resultado ya escrito. Solo tienes que darle a enviar.</small></div>';
+    return '<div class="cta"><h3>¿Quieres que le eche un ojo a tu caso?</h3>' +
+      '<p>Mándame tu resultado y te digo por dónde empezaría yo en tu caso. Te contesto yo.</p>' +
+      '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + urlWhatsApp(o.mensaje) + '">Mándame tu resultado por WhatsApp →</a>' +
+      '<small>Se abre WhatsApp con tu resultado ya escrito, así que solo tienes que darle a enviar.</small></div>';
   }
 
   /* ---------- Motor de tests por páginas ---------- */
@@ -100,7 +100,7 @@ var JG = (function(){
     var p = T.paginas[pag];
     $('paso').textContent = 'Bloque ' + (pag + 1) + ' de ' + T.paginas.length + ' · menos de 2 minutos';
     var n = 0;
-    $('pregunta').innerHTML = '<h2>' + p.titulo + '</h2>' + (p.sub ? '<p class="ayuda">' + p.sub + '</p>' : '<p class="ayuda">Contesta lo que sepas. Puedes dejar en blanco lo que no.</p>') +
+    $('pregunta').innerHTML = '<h2>' + p.titulo + '</h2>' + (p.sub ? '<p class="ayuda">' + p.sub + '</p>' : '<p class="ayuda">Contesta lo que sepas, y lo que no, déjalo en blanco (no pasa nada).</p>') +
       visibles(p).map(function(q){ n++; return preguntaHTML(q, n); }).join('');
     $('siguiente').textContent = 'Siguiente →';
   }
@@ -123,7 +123,7 @@ var JG = (function(){
   function lead(id, v){ L[id] = String(v || '').trim(); try { localStorage.setItem('jg_datos', JSON.stringify(L)); } catch(e){} }
   function siguiente(){
     if(pag >= T.paginas.length){
-      if(!L.nombre || L.nombre.length < 2){ $('error').textContent = 'Escribe tu nombre para ver tu resultado.'; var c = $('l_nombre'); if(c){ c.focus(); c.scrollIntoView({behavior:'smooth', block:'center'}); } return; }
+      if(!L.nombre || L.nombre.length < 2){ $('error').textContent = 'Pon tu nombre y te enseño tu resultado.'; var c = $('l_nombre'); if(c){ c.focus(); c.scrollIntoView({behavior:'smooth', block:'center'}); } return; }
       return verResultado();
     }
     var p = T.paginas[pag], falta = null;
@@ -134,7 +134,7 @@ var JG = (function(){
         q.campos.forEach(function(c){ var n = d[c.id]; if(!(n >= c.min && n <= c.max)) falta = q; });
       } else if(!R[q.id]) falta = q;
     });
-    if(falta){ $('error').textContent = falta.errorTxt || 'Esta pregunta es necesaria para calcular tu resultado.'; var el = $('q_' + falta.id); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    if(falta){ $('error').textContent = falta.errorTxt || 'Sin esta no puedo calcular tu resultado. ¿Me la contestas?'; var el = $('q_' + falta.id); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); return; }
     pag++; pintar(); window.scrollTo({top:0, behavior:'smooth'});
   }
   function atras(){ if(pag > 0){ pag--; pintar(); window.scrollTo({top:0, behavior:'smooth'}); } }
@@ -146,21 +146,21 @@ var JG = (function(){
       return '<div class="campo full"><label for="l_' + id + '">' + label + (oblig ? ' <span class="oblig">*</span>' : ' <span class="opc">(opcional)</span>') + '</label>' +
         '<input id="l_' + id + '" type="' + tipo + '"' + (modo ? ' inputmode="' + modo + '"' : '') + ' autocomplete="' + ({nombre:'given-name', contacto:'tel', email:'email'})[id] + '" placeholder="' + ph + '" value="' + esc(L[id] || '') + '" oninput="JG.lead(\'' + id + '\',this.value)"></div>';
     };
-    $('pregunta').innerHTML = '<div class="listo"><div class="listo-ico">✓</div><h2>Tu resultado está listo</h2><p class="ayuda" style="margin-top:8px">¿Cómo te llamas? Así sé que es tuyo si me escribes.</p></div>' +
+    $('pregunta').innerHTML = '<div class="listo"><div class="listo-ico">✓</div><h2>Tu resultado está listo</h2><p class="ayuda" style="margin-top:8px">¿Cómo te llamas? Es para saber que es tuyo si luego me escribes.</p></div>' +
       '<div class="campos lead">' + campo('nombre', 'Tu nombre', 'text', 'Ej.: Carlos', true) + campo('contacto', 'Tu WhatsApp', 'tel', 'Ej.: 612 345 678', false, 'tel') + campo('email', 'Tu correo', 'email', 'Ej.: carlos@gmail.com', false, 'email') + '</div>' +
-      '<p class="ayuda" style="font-size:13px">Solo lo uso para ver tu resultado si me escribes. No te apunto a nada. <a href="https://joangarciacoaching.com/privacidad/" target="_blank" rel="noopener">Privacidad</a></p>';
+      '<p class="ayuda" style="font-size:13px">Solo lo uso para tener tu resultado delante si me escribes. No te apunto a nada, tranquilo. <a href="https://joangarciacoaching.com/privacidad/" target="_blank" rel="noopener">Privacidad</a></p>';
     $('siguiente').textContent = 'Ver mi resultado →';
   }
 
   function verResultado(){
     mostrar('cargando');
-    var textos = T.cargando || ['Analizando tus respuestas…', 'Calculando tu resultado…', 'Preparando tu diagnóstico…'];
+    var textos = T.cargando || ['Analizando tus respuestas…', 'Calculando tu resultado…', 'Preparando tu resultado…'];
     var t = 0, iv = setInterval(function(){ t++; if(t < textos.length) $('cargaTxt').textContent = textos[t]; }, 800);
     var res;
-    try { res = T.calcular(R); } catch(e){ console.error(e); res = {html: '<p>Ha habido un error calculando tu resultado. Recarga la página e inténtalo de nuevo.</p>', resumen: ''}; }
+    try { res = T.calcular(R); } catch(e){ console.error(e); res = {html: '<p>Vaya, algo ha fallado al calcular tu resultado. Recarga la página y vuelve a intentarlo.</p>', resumen: ''}; }
     if(res.vacio){
       setTimeout(function(){ clearInterval(iv);
-        $('resultado').innerHTML = '<div class="res-bloque"><h2>Necesito un poco más de información</h2><p>Has dejado casi todas las preguntas sin contestar, así que no puedo darte un diagnóstico fiable. Contesta las que sepas (no hace falta todas) y lo tendrás en un minuto.</p></div><button class="btn btn-rojo" onclick="location.reload()">Volver a empezar →</button>';
+        $('resultado').innerHTML = '<div class="res-bloque"><h2>Así no te puedo decir mucho</h2><p>Has dejado casi todas las preguntas en blanco, y con eso no te puedo dar un resultado fiable (sería inventármelo). Contesta las que sepas, no hace falta que sean todas, y en un minuto lo tienes.</p></div><button class="btn btn-rojo" onclick="location.reload()">Volver a empezar →</button>';
         mostrar('resultado'); }, 1200);
       return;
     }
@@ -224,7 +224,7 @@ var JG = (function(){
     return out;
   }
   function bloqueCiegos(c){
-    return '<div class="res-bloque"><h3>Tus puntos ciegos</h3><p class="muted" style="margin-bottom:12px">Lo que no conoces de tu cuerpo no lo puedes ajustar. Esto es justo lo que trabajo con mis clientes en la Lectura Metabólica.</p>' +
+    return '<div class="res-bloque"><h3>Tus puntos ciegos</h3><p class="muted" style="margin-bottom:12px">Esto es lo que has marcado como «no lo sé». Y al final, lo que no conoces de tu cuerpo no lo puedes ajustar (es justo lo que trabajo con mis clientes en la Lectura Metabólica).</p>' +
       '<ul class="errores">' + c.map(function(x){ return '<li class="ciego"><b>👁 ' + x[0] + '</b>' + x[1] + '</li>'; }).join('') + '</ul></div>';
   }
 
@@ -238,7 +238,7 @@ var JG = (function(){
     return '<div class="barra"><div class="l"><span>' + label + '</span><span>' + nota + '</span></div><div class="t"><div style="width:' + Math.max(3, Math.min(100, pct)) + '%;background:' + (color || 'var(--rojo)') + '"></div></div></div>';
   }
   function lista(items){
-    if(!items.length) return '<ul class="errores"><li class="bien"><b>✅ No vemos errores graves</b>Vas por buen camino; lo que te falta es afinar.</li></ul>';
+    if(!items.length) return '<ul class="errores"><li class="bien"><b>✅ No veo errores graves</b>Vas por buen camino, la verdad. Lo que te falta es afinar.</li></ul>';
     return '<ul class="errores">' + items.map(function(e){ return '<li><b>❌ ' + e[0] + '</b>' + e[1] + '</li>'; }).join('') + '</ul>';
   }
   function acciones(items){ return '<ol class="acciones">' + items.map(function(t, k){ return '<li><i>' + (k + 1) + '</i><span>' + t + '</span></li>'; }).join('') + '</ol>'; }

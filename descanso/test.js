@@ -40,35 +40,35 @@ var PAGINAS = [
     u('met2', 'metabolismo', '¿Cuánto tiempo del año pasas a dieta o comiendo poco para no engordar?', [['0','Nunca o casi nunca'],['1','Alguna temporada'],['2','Buena parte del año'],['3','Casi todo el año']]),
     f('met3', 'metabolismo', 'Tienes bajones de energía a media tarde o antojo de dulce por la noche.'),
     {id:'temp', area:'metabolismo', tipo:'una', t:'¿Sabes cuál es tu temperatura al despertar?', ayuda:'Medida con un termómetro, nada más abrir los ojos.', ops:[['3','Sí, por debajo de 36,5 °C'],['0','Sí, 36,5 °C o más']], noSe: true,
-      ciego: ['Tu temperatura al despertar', 'Es la señal más clara de si tu metabolismo está en modo ahorro. Un cuerpo frío por la mañana duerme y se recupera peor.', 'mi temperatura al despertar']},
+      ciego: ['Tu temperatura al despertar', 'Es la pista más clara de si tu metabolismo está en modo ahorro (y solo te hace falta un termómetro). Un cuerpo frío por la mañana duerme y se recupera peor.', 'mi temperatura al despertar']},
     {id:'ronca', tipo:'una', t:'¿Roncas fuerte o te han dicho que dejas de respirar mientras duermes?', ops:[['no','No'],['poco','Ronco algo'],['si','Sí']], noSe: 'No lo sé, duermo solo',
-      ciego: ['Si roncas o dejas de respirar', 'Es una causa de cansancio que ningún hábito arregla. Si te pasa, consúltalo con tu médico.', 'si ronco o dejo de respirar']}
+      ciego: ['Si roncas o dejas de respirar', 'Es una causa de cansancio que no se arregla con hábitos, así que si te pasa, coméntaselo a tu médico.', 'si ronco o dejo de respirar']}
   ]}
 ];
 
 /* Por qué te quita descanso cada causa */
 var EXPLICA = {
-  cortisol: 'Tu cuerpo llega a la noche en modo alerta. El cortisol (la hormona del estrés) debería estar alto por la mañana y bajo por la noche, pero con prisas, café por la tarde o entrenos tarde se queda arriba. Duermes, pero en un sueño superficial: tu cuerpo no baja la guardia y no se recupera.',
-  energia: 'Tu cuerpo se queda sin combustible a media noche. Cuando cenas poco, sin hidratos, o haces low carb o ayunos, tu reserva de energía del hígado se vacía de madrugada. Para no quedarse sin azúcar, tu cuerpo tira de adrenalina y cortisol: por eso te despiertas a las 3-4 activado, sudando o con hambre. No es falta de horas: es falta de energía.',
-  luz: 'Tu reloj interno no sabe qué hora es. Sin luz del sol por la mañana, con pantallas hasta tarde y con horarios que cambian cada fin de semana, la melatonina sale tarde y floja. Puedes estar 9 horas en la cama, pero tu cuerpo no hace bien las fases de sueño profundo.',
-  metabolismo: 'Tu cuerpo está en modo ahorro. Tras mucho tiempo comiendo poco o a dieta, tu metabolismo baja: menos calor, menos energía y peor recuperación por la noche. Un cuerpo que ahorra no tiene energía de sobra para repararse mientras duermes, por eso te levantas igual de cansado.',
-  cortes: 'Tu sueño se corta muchas veces sin que te des cuenta. Levantarte a orinar, cenar tarde o pesado, beber mucho antes de dormir o el alcohol fragmentan el sueño: no llegas o no te quedas en el sueño profundo, que es el que de verdad descansa. Muchas veces ni recuerdas haberte despertado.'
+  cortisol: 'Tu cuerpo llega a la noche en modo alerta, como si siguiera en la oficina. El cortisol (la hormona del estrés) tendría que estar alto por la mañana y bajo por la noche, pero entre las prisas, el café de la tarde o entrenar tarde, se te queda arriba. Al final duermes, sí, pero un sueño superficial: tu cuerpo no baja la guardia y no se recupera.',
+  energia: 'Tu cuerpo se queda sin gasolina a media noche. Si cenas poco, sin hidratos, o haces low carb o ayunos, la reserva de energía del hígado se te vacía de madrugada. Y para no quedarse sin azúcar, tu cuerpo tira de adrenalina y cortisol (por eso te despiertas a las 3 o las 4 activado, sudando o con hambre). O sea, no te faltan horas: te falta energía.',
+  luz: 'Tu reloj interno no sabe muy bien qué hora es. Sin luz del sol por la mañana, con pantallas hasta tarde y con horarios que cambian cada fin de semana, la melatonina sale tarde y floja. Puedes pasarte 9 horas en la cama, pero tu cuerpo no hace bien las fases de sueño profundo.',
+  metabolismo: 'Tu cuerpo está en modo ahorro. Después de mucho tiempo comiendo poco o a dieta, el metabolismo baja: menos calor, menos energía y peor recuperación por la noche. Y claro, un cuerpo que va ahorrando no tiene energía de sobra para repararse mientras duermes, por eso te levantas igual de cansado.',
+  cortes: 'Tu sueño se corta muchas veces sin que te des cuenta. Levantarte a orinar, cenar tarde o pesado, beber mucho antes de dormir o el alcohol lo van troceando, y no llegas (o no te quedas) en el sueño profundo, que es el que de verdad descansa. Lo curioso es que muchas veces ni te acuerdas de haberte despertado.'
 };
 var MEJOR = {
-  cortisol: 'Llegas a la noche bastante tranquilo: es tu punto fuerte.',
-  energia: 'Le das a tu cuerpo suficiente energía para la noche: es tu punto fuerte.',
-  luz: 'Tu reloj interno está bien ajustado: es tu punto fuerte.',
-  metabolismo: 'Tu metabolismo responde bien: es tu punto fuerte.',
-  cortes: 'Tu sueño apenas se corta: es tu punto fuerte.'
+  cortisol: 'Llegas a la noche bastante tranquilo, y eso no es tan habitual.',
+  energia: 'Le das a tu cuerpo gasolina suficiente para la noche, que es justo lo que a muchos les falta.',
+  luz: 'Tienes el reloj interno bien ajustado, así que por ahí vas bien.',
+  metabolismo: 'Tu metabolismo responde bien, y eso juega mucho a tu favor.',
+  cortes: 'Tu sueño apenas se corta, y eso ya es mucho.'
 };
 var ACCIONES = {
   cortisol: ['Último café antes de las 15:00. Si puedes, cámbialo por té verde a granel.', 'Desactiva las notificaciones (sobre todo las del trabajo) 2 horas antes de dormir.', 'Si entrenas, que acabe antes de las 20:00, aunque sean 45 minutos.'],
-  energia: ['Cena con hidratos: 300-450 g de patata, boniato o arroz bien cocido, y 2-3 piezas de fruta con miel de postre.', 'Aparca el low carb y los ayunos mientras arreglas el descanso.', 'Si te sigues despertando de madrugada, prueba un vaso de leche con miel antes de acostarte.'],
+  energia: ['Cena con hidratos: 300-450 g de patata, boniato o arroz bien cocido, y 2-3 piezas de fruta con miel de postre.', 'Aparca el low carb y los ayunos mientras arreglas el descanso.', 'Si aun así te sigues despertando de madrugada, prueba con un vaso de leche con miel antes de acostarte.'],
   luz: ['Nada más despertar, 5-10 minutos a la luz del sol, sin gafas (mejor entre las 8:00 y las 12:30).', 'Acuéstate y levántate a la misma hora todos los días, también el fin de semana (máximo 1 hora de diferencia).', 'Al atardecer, luces cálidas y bajas. Y en vez de scroll en la cama, un audiolibro o podcast con duración fija.'],
   metabolismo: ['Deja de recortar: come suficiente en cada comida, también en la cena.', 'Mírate la temperatura nada más despertar unos días: si sube, tu cuerpo está saliendo del modo ahorro.'],
   cortes: ['Termina de cenar 2 horas antes de acostarte, y deja de beber 2 horas antes.', 'No te pases con la sal en la cena y quita las infusiones de la noche: te hacen levantarte a orinar.', 'Si bebes alcohol por la noche, quítalo 2 semanas y fíjate en cómo te levantas.']
 };
-var HIDRATOS = '<b>Los hidratos son la base de un buen descanso</b>: fruta, miel y arroz o patata en la cena le dan a tu cuerpo la energía que necesita para repararse por la noche sin tirar de cortisol. Añade comida rica en magnesio y glicina (caldo de huesos, vísceras).';
+var HIDRATOS = 'Lo primero, <b>los hidratos, que al final son la base de un buen descanso</b>: fruta, miel y arroz o patata en la cena le dan a tu cuerpo la energía que necesita para repararse por la noche sin tirar de cortisol. Y si puedes, añade comida rica en magnesio y glicina (caldo de huesos, vísceras).';
 
 JG.iniciar({
   recurso: 'descanso',
@@ -97,10 +97,10 @@ JG.iniciar({
     var muchas = R.horas === '89' || R.horas === '9';
 
     var titulo, color, texto;
-    if(calidad < 40){ titulo = 'Duermes, pero no descansas'; color = '#d70438'; texto = (muchas ? 'Pasas muchas horas en la cama, pero tu cuerpo apenas se recupera. ' : 'Tu cuerpo apenas se recupera por la noche. ') + 'Por eso te levantas igual o más cansado de lo que te acostaste. No necesitas dormir más: necesitas que tu sueño vuelva a ser reparador.'; }
-    else if(calidad < 60){ titulo = 'Tu descanso está a medio gas'; color = '#ff2d5c'; texto = 'Tu cuerpo descansa, pero bastante menos de lo que debería' + (muchas ? ' para todas las horas que duermes' : '') + '. Hay cosas concretas que le están quitando calidad a tu sueño, y se pueden corregir.'; }
-    else if(calidad < 80){ titulo = 'Descansas bien, pero puedes afinar'; color = '#f0a020'; texto = 'Tu sueño es bastante bueno. Hay un par de detalles que, si los corriges, van a notarse en tu energía de la mañana.'; }
-    else { titulo = 'Tu descanso es bueno'; color = '#7fb36e'; texto = 'Tu sueño es reparador. Si aun así te notas cansado, puede que la causa esté en otra parte (comida, entreno, hormonas): ahí es donde miraría.'; }
+    if(calidad < 40){ titulo = 'Duermes, pero no descansas'; color = '#d70438'; texto = (muchas ? 'Pasas un montón de horas en la cama, pero tu cuerpo apenas se recupera. ' : 'Tu cuerpo apenas se recupera por la noche. ') + 'Por eso te levantas igual de cansado que cuando te acostaste, o peor. Y no, la solución no es dormir más: es que esas horas vuelvan a servirte para recuperarte (yo pasé años durmiendo fatal, así que sé lo que es).'; }
+    else if(calidad < 60){ titulo = 'Tu descanso está a medio gas'; color = '#ff2d5c'; texto = 'Descansas, sí, pero bastante menos de lo que te tocaría' + (muchas ? ' para todas las horas que pasas durmiendo' : '') + '. La buena noticia es que no es nada raro: son cosas concretas del día a día que le quitan calidad a tu sueño, y se pueden cambiar.'; }
+    else if(calidad < 80){ titulo = 'Descansas bien, pero puedes afinar'; color = '#f0a020'; texto = 'La verdad es que duermes bastante bien. Hay un par de detalles que, si los pulas, los vas a notar en cómo te levantas por la mañana.'; }
+    else { titulo = 'Tu descanso es bueno'; color = '#7fb36e'; texto = 'Tu sueño te está recuperando bien, así que por aquí poca cosa. Si aun así te notas cansado, yo miraría en otra parte: la comida, el entreno o las hormonas.'; }
 
     var barras = pts.slice().sort(function(a, b){ return (b.pct == null ? -1 : b.pct) - (a.pct == null ? -1 : a.pct); }).map(function(p){
       if(p.n < 2) return JG.barra(p.nombre, 3, 'Sin datos suficientes', '#555');
@@ -122,9 +122,9 @@ JG.iniciar({
       '<div class="res-bloque"><h3>Qué te quita descanso, de más a menos</h3><div class="barras">' + barras + '</div>' +
       '<div class="destacado" style="margin-top:16px">Tu causa principal: <b>' + peor.nombre + '</b>.<br>' + EXPLICA[peor.id] + '</div>' +
       (hayMejor ? '<p class="muted" style="margin-top:12px;font-size:15px">Lo que mejor llevas: <b style="color:var(--texto)">' + mejor.nombre + '</b>. ' + MEJOR[mejor.id] + '</p>' : '') + '</div>' +
-      (ronca ? '<div class="res-bloque"><h3>Ojo con los ronquidos</h3><p class="muted">Roncar fuerte o dejar de respirar mientras duermes puede ser apnea del sueño, y eso te quita descanso aunque hagas todo lo demás bien. Coméntaselo a tu médico: tiene solución.</p></div>' : '') +
-      '<div class="res-bloque"><h3>Por dónde empezar</h3>' + JG.acciones(acc) +
-      '<p class="muted" style="margin-top:12px;font-size:15px">¿Quieres el protocolo completo? <a href="https://docs.google.com/document/d/1EVq0GAdR4msfPABdZkdKIE_HZAp8p59ABGbXJJF3YZ8/view" target="_blank" rel="noopener" style="color:var(--rojo);font-weight:600">Aquí tienes mi guía del sueño con vídeo →</a></p></div>';
+      (ronca ? '<div class="res-bloque"><h3>Ojo con los ronquidos</h3><p class="muted">Roncar fuerte o dejar de respirar mientras duermes puede ser apnea del sueño, y eso te quita descanso aunque hagas todo lo demás bien. Esto ya no va de hábitos: coméntaselo a tu médico.</p></div>' : '') +
+      '<div class="res-bloque"><h3>Por dónde empezaría yo</h3>' + JG.acciones(acc) +
+      '<p class="muted" style="margin-top:12px;font-size:15px">¿Quieres ir más a fondo? <a href="https://docs.google.com/document/d/1EVq0GAdR4msfPABdZkdKIE_HZAp8p59ABGbXJJF3YZ8/view" target="_blank" rel="noopener" style="color:var(--rojo);font-weight:600">Aquí tienes mi guía del sueño con vídeo →</a></p></div>';
     return {html: html, resumen: resumen, puntuacion: calidad, peor: peor.nombre, extra: {areas: pts, horas: R.horas || null, ronca: R.ronca || null}};
   }
 });

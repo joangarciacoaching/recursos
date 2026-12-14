@@ -4,7 +4,7 @@ function f(id, eje, t, extra){ var o = {id: id, eje: eje, tipo: 'freq', t: t}; f
 var PAGINAS = [
   {titulo: 'Tu barriga en el día a día', preguntas: [
     f('h1', 'h', 'Por la noche notas la barriga más dura o hinchada que al despertar.', {noSe: 'No me he fijado',
-      ciego: ['Cómo cambia tu barriga durante el día', 'Fíjate mañana al despertar y por la noche, sin medirte: solo cómo la notas y cómo te queda la ropa. Si cambia mucho, gran parte es hinchazón, no grasa.', 'cómo cambia mi barriga durante el día']}),
+      ciego: ['Cómo cambia tu barriga durante el día', 'Fíjate mañana al despertar y por la noche. Sin medirte, solo cómo la notas y cómo te queda la ropa. Si cambia mucho, buena parte es hinchazón, no grasa.', 'cómo cambia mi barriga durante el día']}),
     f('h2', 'h', 'La ropa te aprieta más por la noche que por la mañana.'),
     f('h3', 'h', 'Tienes gases o digestiones pesadas.'),
     f('h4', 'h', 'Vas irregular al baño.'),
@@ -21,7 +21,7 @@ var PAGINAS = [
   ]}
 ];
 
-var HIDRATOS = 'Prioriza hidratos fáciles de digerir: fruta madura, miel, arroz blanco bien cocido o patata. Si algo te sienta peor (por ejemplo, el zumo), quédate con la fruta entera: lo importante es que te siente ligero. Así tu metabolismo se mantiene encendido sin cargar tu digestión.';
+var HIDRATOS = 'Prioriza hidratos fáciles de digerir: fruta madura, miel, arroz blanco bien cocido o patata. Si algo te sienta peor (por ejemplo, el zumo), quédate con la fruta entera, que al final lo importante es que te siente ligero. Así tu metabolismo sigue encendido sin cargar la digestión.';
 var ACC_H = ['Muévete 10-15 minutos después de cada comida: ayuda a la digestión y baja la hinchazón.',
   'Termina de cenar 2-3 horas antes de dormir, y bebe el agua durante el día, no de golpe por la noche.',
   'Quita los aceites de semillas (girasol, soja, maíz), también los que van escondidos en envasados: inflaman.'];
@@ -29,10 +29,10 @@ var ACC_A = ['Deja de recortar: come suficiente en cada comida, también en la c
   'Aparca los ayunos y el cardio para quemar: tu cuerpo necesita sentir que la energía no falta.',
   'Entrena fuerza 3-4 días con pocos ejercicios bien hechos, y duerme 7-8 horas.'];
 var PERFIL = {
-  A: {t:'Tu barriga es sobre todo hinchazón', yo:'Mi barriga es sobre todo hinchazón', p:['Buena noticia: buena parte de lo que ves en el espejo no es grasa, es hinchazón. Viene de cómo digieres, del estrés y de lo que comes (y cuándo).', 'Esto se puede bajar rápido, sin pasar hambre.'], acc: [HIDRATOS, ACC_H[0], ACC_H[1], ACC_H[2]]},
-  B: {t:'Tu barriga es sobre todo grasa, y tu cuerpo está en modo ahorro', yo:'Mi barriga es sobre todo grasa y mi cuerpo está en modo ahorro', p:['Tu barriga no cambia mucho durante el día: es grasa. Y no baja porque llevas tiempo dándole a tu cuerpo poca energía, y eso le dice una cosa: ahorra. Por eso vas a medio gas, con frío o cansado.', 'No necesitas recortar más. En mi método se pierde grasa comiendo más, no menos: dándole a tu cuerpo razones para volver a gastar.'], acc: [HIDRATOS, ACC_A[0], ACC_A[1], ACC_A[2]]},
-  C: {t:'Tu barriga es mitad hinchazón, mitad grasa', yo:'Mi barriga es mitad hinchazón, mitad grasa', p:['Parte de tu barriga es hinchazón (digestión, estrés, comida) y parte es grasa que no baja porque tu cuerpo está algo en modo ahorro.', 'La clave es atacar las dos cosas a la vez, sin dietas extremas.'], acc: [HIDRATOS, ACC_H[0], ACC_H[1], ACC_A[1]]},
-  D: {t:'Tu barriga es sobre todo grasa, pero tu cuerpo responde bien', yo:'Mi barriga es sobre todo grasa, pero mi cuerpo responde bien', p:['Ni tienes mucha hinchazón ni señales claras de modo ahorro: tu cuerpo responde bien.', 'Así que lo que queda es afinar: qué comes, cuándo y cómo entrenas, sin recortar a lo loco.'], acc: [HIDRATOS, ACC_A[2], ACC_H[2]]}
+  A: {t:'Tu barriga es sobre todo hinchazón', yo:'Mi barriga es sobre todo hinchazón', p:['Buena noticia: mucho de lo que ves en el espejo no es grasa, es hinchazón. Y viene de cómo digieres, del estrés y de lo que comes (y de cuándo lo comes).', 'Esto se baja sin pasar hambre. (Yo con keto iba hinchado todo el día, así que te entiendo.)'], acc: [HIDRATOS, ACC_H[0], ACC_H[1], ACC_H[2]]},
+  B: {t:'Tu barriga es sobre todo grasa, y tu cuerpo está en modo ahorro', yo:'Mi barriga es sobre todo grasa y mi cuerpo está en modo ahorro', p:['Tu barriga no cambia mucho durante el día, así que es grasa. Y no baja porque llevas tiempo dándole a tu cuerpo poca energía, y eso le dice una cosa: ahorra. Por eso vas a medio gas, con frío o cansado.', 'No te hace falta recortar más. En mi método se pierde grasa comiendo más, no menos, dándole a tu cuerpo motivos para volver a gastar (yo pasé de 89 a 75 kilos comiendo más hidratos, no menos).'], acc: [HIDRATOS, ACC_A[0], ACC_A[1], ACC_A[2]]},
+  C: {t:'Tu barriga es mitad hinchazón, mitad grasa', yo:'Mi barriga es mitad hinchazón, mitad grasa', p:['Parte de tu barriga es hinchazón (digestión, estrés, comida) y parte es grasa que no baja porque tu cuerpo está algo en modo ahorro.', 'Al final la clave es ir a por las dos cosas a la vez, sin dietas extremas.'], acc: [HIDRATOS, ACC_H[0], ACC_H[1], ACC_A[1]]},
+  D: {t:'Tu barriga es sobre todo grasa, pero tu cuerpo responde bien', yo:'Mi barriga es sobre todo grasa, pero mi cuerpo responde bien', p:['No tienes mucha hinchazón ni señales claras de modo ahorro, así que tu cuerpo responde bien.', 'Lo que queda es afinar: qué comes, cuándo y cómo entrenas. Sin recortar a lo loco, eso sí.'], acc: [HIDRATOS, ACC_A[2], ACC_H[2]]}
 };
 
 JG.iniciar({
@@ -59,7 +59,7 @@ JG.iniciar({
     var c = PERFIL[perfil];
     var fz = R.fuerza;
     var train = fz === '0' ? 'Ahora mismo no entrenas fuerza. Empezar con 2-3 días a la semana va a cambiar mucho cómo responde tu cuerpo.'
-      : fz === '1' ? 'Entrenas fuerza 1-2 días. Subir a 3 días es de lo que más te va a ayudar.'
+      : fz === '1' ? 'Entrenas fuerza 1-2 días. Subir a 3 es de lo que más te va a ayudar, la verdad.'
       : fz === '2' ? 'Entrenas fuerza 3-4 días: es una buena base. Ahora el foco está en comer y descansar acorde a ese entreno.'
       : fz === '3' ? (ap >= .4 ? 'Entrenas fuerza 5 días o más y tu cuerpo da señales de modo ahorro: seguramente entrenas más de lo que puedes recuperar. Con 3-4 días bien hechos avanzarías más.' : 'Entrenas fuerza 5 días o más. Si notas que no te recuperas, con 3-4 días bien hechos avanzarías más.')
       : '';
@@ -71,7 +71,7 @@ JG.iniciar({
       '<div class="barras" style="margin-top:16px">' + JG.barra('Hinchazón', (h.pct || 0) * 100, nota(h), '#f0a020') + JG.barra('Modo ahorro (grasa que tu cuerpo protege)', (a.pct || 0) * 100, nota(a), '#d70438') + '</div>' +
       '<p class="muted" style="margin-top:12px;font-size:14px">Si tu barriga cambia mucho de la mañana a la noche y con las digestiones, es hinchazón. Si está igual todo el día y vas con frío, cansado o comiendo poco, es grasa que tu cuerpo está protegiendo.</p></div>' +
       '<div class="res-bloque">' + c.p.map(function(t){ return '<p style="margin-bottom:10px">' + t + '</p>'; }).join('') + (train ? '<p class="muted">' + train + '</p>' : '') + '</div>' +
-      '<div class="res-bloque"><h3>Por dónde empezar</h3>' + JG.acciones(c.acc) + '</div>';
+      '<div class="res-bloque"><h3>Por dónde empezaría yo</h3>' + JG.acciones(c.acc) + '</div>';
     return {html: html, resumen: resumen, puntuacion: null, extra: {perfil: perfil, hinchazon: h, ahorro: a, recortes: R.recortes || []}};
   }
 });

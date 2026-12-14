@@ -13,14 +13,14 @@ var PAGINAS = [
   {titulo: 'Tu día a día', preguntas: [
     {id:'trabajo', tipo:'una', t:'¿Cómo es tu trabajo?', ops:[['sentado','Sentado casi todo el día'],['mixto','Sentado, pero me muevo algo'],['activo','De pie o con bastante movimiento']]},
     {id:'pasos', tipo:'una', t:'¿Cuántos pasos das al día?', ops:[['p1','Menos de 4.000'],['p2','4.000-7.000'],['p3','7.000-10.000'],['p4','Más de 10.000']], noSe: true,
-      ciego: ['Cuánto te mueves', 'Sin saber cuánto caminas no sabes cuánta energía gastas fuera del gimnasio, y es donde más se nota.', 'cuánto me muevo']},
+      ciego: ['Cuánto te mueves', 'Sin saber cuánto caminas, no sabes cuánta energía gastas fuera del gimnasio, que es justo donde más se nota.', 'cuánto me muevo']},
     {id:'entreno', tipo:'una', t:'¿Cuántos días entrenas fuerza a la semana?', ops:[['e0','Ninguno'],['e1','1-2 días'],['e2','3-4 días'],['e3','5 o más']]},
     {id:'horas', tipo:'una', t:'¿Cuántas horas duermes?', ops:[['s1','Menos de 6'],['s2','6-7'],['s3','7-8'],['s4','Más de 8']]},
     {id:'estres', tipo:'freq', t:'Vas estresado en tu día a día.'}
   ]},
   {titulo: 'Cómo comes', preguntas: [
     {id:'kcal', tipo:'una', t:'¿Cuántas calorías comes al día?', ops:[['exacto','Lo sé: te digo la cifra'],['k1','Menos de 1.500'],['k2','1.500-1.900'],['k3','1.900-2.300'],['k4','2.300-2.700'],['k5','Más de 2.700']], noSe: 'No sé cuánto como',
-      ciego: ['Cuánto comes', 'No sabes cuánta energía le das a tu cuerpo, así que no sabes si le estás dando motivos para gastar o para ahorrar.', 'cuánto como']},
+      ciego: ['Cuánto comes', 'Si no sabes cuánta energía le das a tu cuerpo, tampoco sabes si le estás dando motivos para gastar o para ahorrar.', 'cuánto como']},
     {id:'kcalNum', tipo:'datos', t:'Escribe la cifra', soloSi:function(R){ return R.kcal === 'exacto'; }, campos:[{id:'kcalN', label:'Calorías al día', ph:'2100', min:800, max:6000, full:true}]},
     {id:'comida', tipo:'una', t:'Entonces, ¿cómo describirías lo que comes?', soloSi:function(R){ return R.kcal === JG.NS; }, ops:[['c1','Poco: me salto comidas o platos pequeños'],['c2','Controlado: siempre "a dieta"'],['c3','Normal: como hasta quedarme bien'],['c4','Bastante: picoteo y como mucho']]},
     {id:'tiempo', tipo:'una', t:'¿Cuánto tiempo llevas intentando perder grasa?', ops:[['t1','Menos de 3 meses'],['t2','3 meses - 1 año'],['t3','1-3 años'],['t4','Más de 3 años']]},
@@ -79,10 +79,10 @@ JG.iniciar({
     s = Math.max(12, Math.min(96, Math.round(s)));
 
     var titulo, color, texto;
-    if(s >= 75){ titulo = 'Metabolismo en buena forma'; color = '#7fb36e'; texto = 'Tu metabolismo responde bien. No necesitas cambios drásticos, sino ajustes bien colocados.'; }
-    else if(s >= 50){ titulo = 'Metabolismo frenado'; color = '#f0a020'; texto = 'Tu cuerpo ha empezado a ahorrar energía. Si sigues recortando, cada vez te costará más perder grasa aunque comas menos.'; }
-    else if(s >= 30){ titulo = 'Modo ahorro activado'; color = '#ff2d5c'; texto = 'Tu cuerpo está en modo ahorro: gasta lo mínimo para protegerse. Por eso, aunque comas poco, la barriga no se mueve. Bajar más la comida solo lo empeoraría.'; }
-    else { titulo = 'Modo supervivencia'; color = '#d70438'; texto = 'Tu cuerpo está en modo supervivencia. Seguir así frena tu pérdida de grasa y también tu energía y tu salud. Si los síntomas son intensos o duran mucho, consúltalo también con tu médico.'; }
+    if(s >= 75){ titulo = 'Metabolismo en buena forma'; color = '#7fb36e'; texto = 'Tu metabolismo responde bien, la verdad. No te hacen falta cambios drásticos, solo ajustes bien colocados.'; }
+    else if(s >= 50){ titulo = 'Metabolismo frenado'; color = '#f0a020'; texto = 'Tu cuerpo ha empezado a ahorrar energía. Si sigues recortando, cada vez te va a costar más perder grasa, por mucho que comas menos.'; }
+    else if(s >= 30){ titulo = 'Modo ahorro activado'; color = '#ff2d5c'; texto = 'Tu cuerpo está en modo ahorro: gasta lo mínimo para protegerse. Por eso, aunque comas poco, la barriga no se mueve. Y bajar todavía más la comida solo lo empeoraría. Tu cuerpo no está roto, se está protegiendo.'; }
+    else { titulo = 'Modo supervivencia'; color = '#d70438'; texto = 'Tu cuerpo está en modo supervivencia. Y seguir así no solo frena la pérdida de grasa, también te quita energía y salud. Si los síntomas son intensos o te duran mucho, consúltalo también con tu médico.'; }
 
     /* Coherencia: si no come por debajo de lo que podría, no decirle que come poco */
     if(actual != null && incMin <= 100) texto = texto.replace('Por eso, aunque comas poco, la barriga no se mueve.', 'Por eso la barriga no se mueve: el freno no es cuánto comes, sino cómo está funcionando tu cuerpo.').replace('Si sigues recortando, cada vez', 'Si sigues igual, cada vez');
@@ -97,25 +97,25 @@ JG.iniciar({
     var rangoPot = fmt(podMin) + '-' + fmt(podMax);
     var msg, incHTML = '';
     if(actual == null){
-      msg = 'Con tu metabolismo funcionando bien, <b>podrías perder grasa comiendo entre ' + fmt(podMin) + ' y ' + fmt(podMax) + ' kcal al día</b>. Como no sabes cuánto comes ahora, no puedo decirte cuánto te separa de esa cifra: es lo primero que necesitas conocer.';
+      msg = 'Con tu metabolismo funcionando bien, <b>podrías perder grasa comiendo entre ' + fmt(podMin) + ' y ' + fmt(podMax) + ' kcal al día</b>. Como no sabes cuánto comes ahora, no te puedo decir cuánto te separa de esa cifra, y la verdad es que es lo primero que necesitas saber.';
     } else {
-      msg = 'Arreglando lo que te está frenando, <b>podrías estar comiendo entre ' + fmt(podMin) + ' y ' + fmt(podMax) + ' kcal al día y empezar a perder grasa</b>. Y esto es solo el punto de partida: a medida que tu metabolismo se acelera, puedes comer todavía más. Por eso en mi método se pierde grasa comiendo más, no menos.';
+      msg = 'Arreglando lo que te está frenando, <b>podrías estar comiendo entre ' + fmt(podMin) + ' y ' + fmt(podMax) + ' kcal al día y empezar a perder grasa</b>. Y ojo, que esto es solo el punto de partida: a medida que tu metabolismo se acelera, puedes comer todavía más. Por eso en mi método se pierde grasa comiendo más, no menos (yo pasé de 89 a 75 kilos comiendo más hidratos, no menos).';
     }
 
     var E = [];
-    if(dif != null && incMin > 100) E.push(['Comes por debajo de lo que tu cuerpo podría usar', 'Comiendo poco, tu cuerpo baja el gasto para protegerse: por eso cada vez necesitas comer menos para bajar lo mismo.']);
-    if(R.hidratos === 'h1') E.push(['Has quitado los hidratos', 'Son la energía más fácil para tu cuerpo. Sin ellos tira de hormonas del estrés (cortisol, adrenalina) para fabricar glucosa y acaba ahorrando energía.']);
-    if(R.hidratos === 'h2') E.push(['Comes hidratos con miedo', 'La fruta, la miel, la patata o el arroz no son el problema: son los que mantienen tu metabolismo encendido. Lo que importa es cuándo y con qué los comes.']);
-    if(R.proteina === 'pr1') E.push(['Te pasas con la proteína', 'Más proteína no es más quema. Si te faltan hidratos, parte de esa proteína se usa para fabricar glucosa en vez de para construir músculo.']);
-    if(R.tiempo === 't3' || R.tiempo === 't4') E.push(['Llevas demasiado tiempo a dieta', 'Cada dieta que empiezas y dejas enseña a tu cuerpo a gastar menos. Seguir restringiendo ya no funciona: toca primero recuperar el metabolismo.']);
-    if(practicas.indexOf('ayuno') > -1) E.push(['Pasas muchas horas sin comer', 'Para un cuerpo que ya va justo de energía, cada ayuno es un estrés más que lo mete más en modo ahorro.']);
-    if(practicas.indexOf('cafe') > -1) E.push(['Café nada más despertar', 'Al despertar tu cuerpo ya se activa solo. El café en ese momento te "enciende" con adrenalina, no con energía real: mejor al menos 1 hora después.']);
-    if(practicas.indexOf('cardio') > -1 || practicas.indexOf('cardioayunas') > -1) E.push(['Cardio para quemar', 'Con poca comida, el cardio frecuente o en ayunas es otro estrés: tu cuerpo compensa gastando menos el resto del día.']);
+    if(dif != null && incMin > 100) E.push(['Comes por debajo de lo que tu cuerpo podría usar', 'Cuando comes poco, tu cuerpo baja el gasto para protegerse. Por eso cada vez necesitas comer menos para bajar lo mismo, hasta que llega un punto en que ya no bajas.']);
+    if(R.hidratos === 'h1') E.push(['Has quitado los hidratos', 'Son la gasolina más fácil para tu cuerpo. Sin ellos, tira de hormonas del estrés (cortisol, adrenalina) para fabricar glucosa y acaba ahorrando energía. Yo lo viví en primera persona con la keto.']);
+    if(R.hidratos === 'h2') E.push(['Comes hidratos con miedo', 'La fruta, la miel, la patata o el arroz no son el problema, al revés: son los que mantienen tu metabolismo encendido. Lo que importa es cuándo y con qué los comes (yo me tomo pan con miel cada mañana).']);
+    if(R.proteina === 'pr1') E.push(['Te pasas con la proteína', 'Más proteína no significa quemar más. Si te faltan hidratos, parte de esa proteína se va a fabricar glucosa en vez de a construir músculo.']);
+    if(R.tiempo === 't3' || R.tiempo === 't4') E.push(['Llevas demasiado tiempo a dieta', 'Cada dieta que empiezas y dejas le enseña a tu cuerpo a gastar menos. A estas alturas, seguir restringiendo ya no funciona: primero toca recuperar el metabolismo.']);
+    if(practicas.indexOf('ayuno') > -1) E.push(['Pasas muchas horas sin comer', 'Si tu cuerpo ya va justo de energía, cada ayuno es un estrés más que lo hunde un poco más en el modo ahorro.']);
+    if(practicas.indexOf('cafe') > -1) E.push(['Café nada más despertar', 'Al despertar, tu cuerpo ya se activa solo. El café en ese momento te "enciende" con adrenalina, no con energía de verdad, así que mejor tómatelo al menos 1 hora después.']);
+    if(practicas.indexOf('cardio') > -1 || practicas.indexOf('cardioayunas') > -1) E.push(['Cardio para quemar', 'Con poca comida, el cardio frecuente (o en ayunas) es un estrés más, y tu cuerpo lo compensa gastando menos el resto del día.']);
     if(practicas.indexOf('frio') > -1) E.push(['Frío o sauna sin estar recuperado', 'Pueden ser útiles, pero si tu cuerpo va justo de energía suman estrés en vez de ayudar.']);
-    if(practicas.indexOf('finde') > -1) E.push(['Todo o nada', 'Estricto entre semana y sin control el finde: tu cuerpo vive en una montaña rusa.']);
-    if(R.entreno === 'e0') E.push(['No entrenas fuerza', 'Sin músculo que mantener, tu cuerpo no tiene motivo para gastar más. Con 3 días a la semana bien hechos es suficiente.']);
+    if(practicas.indexOf('finde') > -1) E.push(['Todo o nada', 'Estricto entre semana y sin control el finde. Al final tu cuerpo vive en una montaña rusa y nunca sabe a qué atenerse.']);
+    if(R.entreno === 'e0') E.push(['No entrenas fuerza', 'Sin músculo que mantener, tu cuerpo no tiene motivo para gastar más. Y no hace falta vivir en el gimnasio: con 3 días a la semana bien hechos es suficiente.']);
     if(R.horas === 's1' || R.horas === 's2') E.push(['Duermes poco', 'Con menos de 7 horas aumenta el hambre, baja la testosterona y tu cuerpo se agarra a la grasa.']);
-    if(senales.length >= 3) E.push(['Tu cuerpo te da ' + senales.length + ' señales de alarma', 'Frío, cansancio, mal sueño, antojo de dulce… Son las señales típicas de un metabolismo que está ahorrando energía.']);
+    if(senales.length >= 3) E.push(['Tu cuerpo te da ' + senales.length + ' señales de alarma', 'Frío, cansancio, mal sueño, antojo de dulce… Sueltas parecen poca cosa, pero juntas son las señales típicas de un metabolismo que está ahorrando energía.']);
 
     var ahoraTxt = tipoActual === 'exacto' ? 'unas ' + actual + ' kcal' : tipoActual === 'rango' ? rangoTxt + ' kcal' : tipoActual === 'estimado' ? 'unas ' + actual + ' kcal (estimado)' : '';
     var resumen = 'Puntuación metabólica ' + s + '/100 (' + titulo + '). ' + (actual != null
@@ -135,7 +135,7 @@ JG.iniciar({
         '<div><small>Lo que comes ahora' + (tipoActual === 'estimado' ? ' (estimado)' : '') + '</small><b' + (tipoActual === 'rango' ? ' style="font-size:21px;white-space:nowrap"' : '') + '>' + ahoraBig + '</b><small>kcal/día</small></div>' +
         '<div class="pot"><small>Lo que podrías comer perdiendo grasa</small><b style="font-size:21px;white-space:nowrap">' + rangoPot + '</b><small>kcal/día</small></div>' +
       '</div>' + incHTML + '<div class="destacado">' + msg + '</div>' +
-      '<p class="muted" style="margin-top:10px;font-size:13px">Calculado para tu cuerpo con el metabolismo funcionando bien: moviéndote cada día y entrenando fuerza. Te doy un rango porque cada cuerpo responde distinto, y es solo el punto de partida.</p></div>' +
+      '<p class="muted" style="margin-top:10px;font-size:13px">Está calculado para tu cuerpo con el metabolismo funcionando bien, o sea, moviéndote cada día y entrenando fuerza. Te doy un rango porque cada cuerpo responde distinto, y es solo el punto de partida.</p></div>' +
       '<div class="res-bloque"><h3>Lo que te está frenando</h3>' + JG.lista(E.slice(0, 6)) + '</div>' +
       '<div class="res-bloque"><h3>Por dónde empezar</h3>' + JG.acciones(acc.slice(0, 4)) + '</div>';
     return {html: html, resumen: resumen, puntuacion: s, extra: {actual: actual, tipoActual: tipoActual, podMin: podMin, podMax: podMax}};
