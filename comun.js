@@ -51,8 +51,8 @@ var JG = (function(){
 
   /* Bloque final: un único botón de WhatsApp */
   function cta(o){
-    return '<div class="cta"><h3>¿Quieres que le eche un ojo a tu caso?</h3>' +
-      '<p>Mándame tu resultado y te digo por dónde empezaría yo en tu caso. Te contesto yo.</p>' +
+    return '<div class="cta"><h3>¿Quieres otro recurso para tu caso?</h3>' +
+      '<p>Mándame lo que te ha salido y te paso el que mejor te encaje. Te contesto yo.</p>' +
       '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + urlWhatsApp(o.mensaje) + '">Mándame tu resultado por WhatsApp →</a>' +
       '<small>Se abre WhatsApp con tu resultado ya escrito, así que solo tienes que darle a enviar.</small></div>';
   }
@@ -169,7 +169,7 @@ var JG = (function(){
       resultado: res.resumen, ciegos: ciegos.map(function(c){ return c[0]; }), respuestas: respuestasTexto(), apertura: apertura(res),
       prueba: location.hostname !== 'recursos.joangarciacoaching.com'});
     guardar({recurso: T.recurso, nombre: L.nombre, contacto: L.contacto || null, resultado: res.resumen, puntuacion: res.puntuacion, datos: {respuestas: R, ciegos: ciegos.map(function(c){ return c[0]; }), extra: res.extra || null, email: L.email || null}});
-    var mensaje = 'Hola Joan, soy ' + L.nombre + '. He hecho tu ' + T.nombre + '. ' + res.resumen + (ciegos.length ? ' No sé: ' + ciegos.map(function(c){ return c[2] || c[0].toLowerCase(); }).join(', ') + '.' : '') + ' ¿Por dónde empiezo?';
+    var mensaje = 'Hola Joan, soy ' + L.nombre + '. He hecho tu ' + T.nombre + '. ' + res.resumen + (ciegos.length ? ' No sé: ' + ciegos.map(function(c){ return c[2] || c[0].toLowerCase(); }).join(', ') + '.' : '') + ' ¿Qué otro recurso me pasas para mi caso?';
     var html = res.html + (ciegos.length ? bloqueCiegos(ciegos) : '') + cta({mensaje: mensaje});
     setTimeout(function(){
       clearInterval(iv);
