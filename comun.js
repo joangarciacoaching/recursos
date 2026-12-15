@@ -200,20 +200,23 @@ var JG = (function(){
   }
 
   /* Primer mensaje para abrirle por Instagram: una sola pregunta de A o B, sin vender (reglas de setting) */
+  /* Mensaje para abrirle por Instagram (Joan, 15/12: el molde anticurioso de la clase de Adrián, sin ¿ ni ¡, como sus WhatsApp) */
   function apertura(res){
     var n = L.nombre ? ' ' + String(L.nombre).split(' ')[0] : '';
     var peor = res.peor ? String(res.peor).toLowerCase() : null;
-    var base = '¡Muy buenas' + n + '! He visto tu ' + T.nombre + '. ';
-    var A = {
-      'modo-ahorro': (peor ? 'Lo que más te está frenando es ' + peor + '. ' : '') + 'Cuéntame, ¿lo notas más en la energía del día a día o en que la barriga no se mueve?',
-      'testosterona': (peor ? 'Lo que más te está bajando la testosterona es ' + peor + '. ' : '') + 'Cuéntame, ¿lo hiciste porque te notas sin energía últimamente o más por curiosidad?',
-      'calculadora-metabolismo': 'Cuéntame, ¿la hiciste porque comes poco y aun así no bajas, o más por curiosidad?',
-      'despensa': 'Cuéntame, ¿te salieron muchas cosas para cambiar o ibas bastante bien?',
-      'entreno': 'Cuéntame, ¿ahora mismo entrenas más días de los que te salen o menos?',
-      'barriga': 'Cuéntame, ¿la notas más hinchada al final del día o ya desde que te levantas?',
-      'descanso': (peor ? 'Lo que más te quita descanso es: ' + peor + '. ' : '') + 'Cuéntame, ¿te cuesta más dormirte o te despiertas de madrugada?'
+    var base = 'Holaaa' + n + '! Vi que hiciste mi ' + T.nombre + ' 🙌 ';
+    var cierre = ' y qué te gustaría conseguir, que tengo más cosas gratis que seguramente te vengan bien';
+    var Z = {
+      'modo-ahorro': [peor ? 'Te salió que lo que más te frena es ' + peor + '. ' : '', 'con la energía del día a día'],
+      'testosterona': [peor ? 'Te salió que lo que más te la está bajando es ' + peor + '. ' : '', 'con el entreno y el descanso'],
+      'calculadora-metabolismo': ['', 'con la comida'],
+      'despensa': ['', 'con la comida'],
+      'entreno': ['', 'con el entreno'],
+      'barriga': ['', 'con la barriga y las digestiones'],
+      'descanso': [peor ? 'Te salió que lo que más te quita descanso es ' + peor + '. ' : '', 'con el sueño']
     };
-    return base + (A[T.recurso] || 'Cuéntame, ¿lo hiciste porque te notas a medio gas últimamente o más por curiosidad?');
+    var z = Z[T.recurso] || ['', ''];
+    return base + z[0] + 'Cuéntame un poco en qué punto estás ahora' + (z[1] ? ' ' + z[1] : '') + cierre;
   }
 
   function puntosCiegos(){
