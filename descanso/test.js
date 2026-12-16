@@ -124,7 +124,7 @@ JG.iniciar({
       (hayMejor ? '<p class="muted" style="margin-top:12px;font-size:15px">Lo que mejor llevas: <b style="color:var(--texto)">' + mejor.nombre + '</b>. ' + MEJOR[mejor.id] + '</p>' : '') + '</div>' +
       (ronca ? '<div class="res-bloque"><h3>Ojo con los ronquidos</h3><p class="muted">Roncar fuerte o dejar de respirar mientras duermes puede ser apnea del sueño, y eso te quita descanso aunque hagas todo lo demás bien. Esto ya no va de hábitos: coméntaselo a tu médico.</p></div>' : '') +
       '<div class="res-bloque"><h3>Por dónde empezaría yo</h3>' + JG.acciones(acc) +
-      '<p class="muted" style="margin-top:12px;font-size:15px">¿Quieres ir más a fondo? <a href="https://docs.google.com/document/d/1EVq0GAdR4msfPABdZkdKIE_HZAp8p59ABGbXJJF3YZ8/view" target="_blank" rel="noopener" style="color:var(--rojo);font-weight:600">Aquí tienes mi guía del sueño con vídeo →</a></p></div>';
+      '<p class="muted" style="margin-top:12px;font-size:15px">¿Quieres ir más a fondo? <a href="../sueno/" style="color:var(--rojo);font-weight:600">Aquí tienes mi guía del sueño con vídeo →</a></p></div>';
     return {html: html, resumen: resumen, puntuacion: calidad, peor: peor.nombre, extra: {areas: pts, horas: R.horas || null, ronca: R.ronca || null}};
   }
 });
