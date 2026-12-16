@@ -20,7 +20,7 @@
   .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo)}
   h1{font-size:38px;line-height:1.08;font-weight:900;letter-spacing:-.035em;margin:10px 0 14px}
   .sub{font-size:18px;color:var(--gris);font-weight:500}
-  ul{list-style:none;margin-top:34px;display:flex;flex-direction:column;gap:14px}
+  ul{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:14px}
   li{background:var(--card);border:1px solid var(--borde);border-radius:24px;padding:20px}
   .tags{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
   .tag{background:var(--texto);color:var(--fondo);border-radius:999px;padding:4px 12px}
@@ -34,6 +34,13 @@
   .cta h2{font-size:24px;font-weight:900;margin:0 0 8px}
   .cta p{font-size:17px;font-weight:500}
   .cta a{display:inline-flex;margin-top:18px;background:var(--fondo);color:#fff;text-decoration:none;font-weight:700;border-radius:16px;padding:12px 24px}
+  .video{display:block;margin-top:30px;background:var(--card);border:2px solid var(--rojo);border-radius:24px;padding:20px;color:inherit;text-decoration:none}
+  .video h2{font-size:23px}
+  .prisa{margin-top:10px;font-size:15px;color:var(--gris);font-weight:500;text-align:center}
+  .prisa a{color:var(--texto);font-weight:700}
+  .metodo{margin-top:34px;border-top:1px solid var(--borde);padding-top:30px}
+  .metodo h2{font-size:22px;margin:8px 0 6px}
+  .metodo p{color:var(--gris);font-weight:500}
   footer{text-align:center;color:#777;font-size:12px;padding:10px 20px 34px;max-width:576px;margin:0 auto}
 </style>
 </head>
@@ -43,40 +50,54 @@
   <p class="eyebrow">Fuerte Sin Estrés</p>
   <h1>Recursos gratis de Joan García</h1>
   <p class="sub">Tests y herramientas de 1-2 minutos para saber qué te frena y por dónde empezar.</p>
+  <a class="video" href="https://youtu.be/nCglzgAlfgk" target="_blank" rel="noopener">
+    <div class="tags"><span class="tag">Vídeo · 12 min</span></div>
+    <h2>Mi método para perder grasa comiendo más</h2>
+    <p>Cómo pasé de gordo a definido comiendo pan con miel cada mañana, con más energía y entrenando menos. Y los 3 pilares que sigo con mis clientes.</p>
+    <span class="btn">Ver el vídeo →</span>
+  </a>
+  <p class="prisa">¿Vas con prisa? La explicación empieza en el <a href="https://youtu.be/nCglzgAlfgk?t=195" target="_blank" rel="noopener">minuto 3:15</a>.</p>
   <ul id="lista"></ul>
   <section class="cta">
     <h2>¿No sabes por dónde empezar?</h2>
     <p>Escríbeme por WhatsApp y te digo cuál te toca según tu caso.</p>
     <a href="https://wa.me/34624993458?text=Hola%20Joan%2C%20he%20visto%20tus%20recursos%20gratis%20y%20no%20s%C3%A9%20por%20cu%C3%A1l%20empezar.%20%C2%BFMe%20ayudas%3F" target="_blank" rel="noopener">Escribirme por WhatsApp →</a>
   </section>
+  <section class="metodo" id="metodo">
+    <p class="eyebrow">Mi método</p>
+    <h2>El método por dentro: 3 pilares y 3 fases</h2>
+    <p>Los 6 protocolos con los que trabajo con mis clientes, uno por pilar y uno por fase: Nutrición Prometabólica, Entrenamiento Optimizado, Lectura Metabólica, Reset Metabólico, Aceleración Metabólica y Consolidación.</p>
+    <a class="btn" href="metodo/">Abrir la carpeta →</a>
+  </section>
 </main>
 <footer>Estos recursos son orientativos y no sustituyen el consejo médico.</footer>
 <script>
 /* Para añadir o activar un recurso: edita esta lista. ready:true lo activa. */
 var RECURSOS = [
-  {t:"Vídeo: mi método para perder grasa comiendo más", d:"Cómo pasé de gordo a definido comiendo pan con miel cada mañana, y los 3 pilares que sigo con mis clientes. Si vas con prisa, empieza en el minuto 3:15.", tipo:"Vídeo", dur:"12 min", href:"https://youtu.be/nCglzgAlfgk", ready:true},
-  {t:"El método por dentro: 3 pilares y 3 fases", d:"Los 6 protocolos con los que trabajo con mis clientes: Nutrición Prometabólica, Entrenamiento Optimizado, Lectura Metabólica y las 3 fases.", tipo:"Carpeta", dur:"6 protocolos", href:"metodo/", ready:true},
-  {t:"Los 5 desayunos que tomaría si quisiera quitarme la barriga", d:"Con pan, miel y huevos, y el porqué de cada uno. Sin claras ni pechuga.", tipo:"Desayunos", dur:"3 min", href:"desayunos/", ready:true},
-  {t:"20 cenas con hidratos para dormir del tirón y no picar a la una", d:"Las cenas que más repito, con patata, boniato o arroz, en 4 grupos: rápidas, con pescado, de cuchara y para cuando llegas tarde.", tipo:"Cenas", dur:"5 min", href:"cenas/", ready:true},
-  {t:"Qué pedir en la cena de empresa sin cargarte la semana", d:"Qué hacer antes, qué pedir, qué beber y, sobre todo, qué hacer al día siguiente.", tipo:"Guía", dur:"3 min", href:"cena-empresa/", ready:true},
-  {t:"Plan de 7 días para quitarte la barriga comiendo hidratos, con su lista de la compra", d:"Una semana entera, de lunes a domingo y con 3 días de entreno, y la lista para comprarlo todo de una vez (se marca desde el móvil).", tipo:"Plan", dur:"5 min", href:"plan/", ready:true},
-  {t:"La lista de la compra para quitarte la barriga comiendo hidratos", d:"Lo que meto en el carro, pasillo a pasillo, y lo que dejo en la estantería.", tipo:"Lista", dur:"2 min", href:"lista-compra/", ready:true},
-  {t:"Menú de 3 días para hombres que comen entre reuniones", d:"Tres días de ejemplo: en la oficina, en casa con reuniones seguidas y comiendo de menú.", tipo:"Menú", dur:"3 min", href:"menu/", ready:true},
-  {t:"Los 4 ejercicios que haría si solo pudiera entrenar 3 horas a la semana", d:"Los 4 ejercicios de fuerza que más rinden si tienes poco tiempo, y cómo hacerlos.", tipo:"Entreno", dur:"3 min", href:"ejercicios/", ready:true},
+  /* Orden (16/12, Joan): de lo que más pide el nicho a lo que menos, según el radar (memoria/lead-magnets-nicho.md §1):
+   guías de un problema concreto > recetas y listas > calculadora > tests > herramientas y vídeos.
+   El vídeo del método va arriba aparte (#video) y la carpeta del método, abajo del todo aparte (#metodo). */
   {t:"Por qué dejé keto (y lo que como ahora para no rebotar)", d:"Hice keto y ayunos y acabé en 89 kilos. Las 8 señales de que te está pasando factura y cómo salí sin rebotar.", tipo:"Guía", dur:"4 min", href:"keto/", ready:true},
-  {t:"¿Por qué no pierdes la barriga aunque comas poco?", d:"Descubre si tu cuerpo está en modo ahorro y qué lo está provocando: tu nutrición, tu sueño, tus hormonas, tu estrés o tu entreno.", tipo:"Test", dur:"2 min", href:"modo-ahorro/", ready:true},
+  {t:"Guía para un cabello saludable", d:"Los hábitos y cuidados que de verdad marcan la diferencia en tu pelo.", tipo:"Guía", dur:"10 min", href:"cabello/", ready:true},
+  {t:"Deja de despertarte a las 3 de la mañana (guía + vídeo)", d:"Los 4 cambios que hago para dormir del tirón: la luz, cómo ordeno el día, los estimulantes y la cena.", tipo:"Guía", dur:"10 min", href:"sueno/", ready:true},
+  {t:"Qué pedir en la cena de empresa sin cargarte la semana", d:"Qué hacer antes, qué pedir, qué beber y, sobre todo, qué hacer al día siguiente.", tipo:"Guía", dur:"3 min", href:"cena-empresa/", ready:true},
+  {t:"Protege tus hormonas", d:"Cómo reducir los disruptores endocrinos de tu día a día: plásticos, cosmética, cocina y agua.", tipo:"Guía", dur:"10 min", href:"hormonas/", ready:true},
+  {t:"20 cenas con hidratos para dormir del tirón y no picar a la una", d:"Las cenas que más repito, con patata, boniato o arroz, en 4 grupos: rápidas, con pescado, de cuchara y para cuando llegas tarde.", tipo:"Cenas", dur:"5 min", href:"cenas/", ready:true},
+  {t:"Plan de 7 días para quitarte la barriga comiendo hidratos, con su lista de la compra", d:"Una semana entera, de lunes a domingo y con 3 días de entreno, y la lista para comprarlo todo de una vez (se marca desde el móvil).", tipo:"Plan", dur:"5 min", href:"plan/", ready:true},
+  {t:"Los 5 desayunos que tomaría si quisiera quitarme la barriga", d:"Con pan, miel y huevos, y el porqué de cada uno. Sin claras ni pechuga.", tipo:"Desayunos", dur:"3 min", href:"desayunos/", ready:true},
+  {t:"Las 4 recetas que comería si quisiese quitarme la barriga", d:"Las recetas de mis reels y por qué funcionan: desayuno, bebida del entreno y cena.", tipo:"Recetas", dur:"3 min", href:"receta/", ready:true},
+  {t:"Menú de 3 días para hombres que comen entre reuniones", d:"Tres días de ejemplo: en la oficina, en casa con reuniones seguidas y comiendo de menú.", tipo:"Menú", dur:"3 min", href:"menu/", ready:true},
+  {t:"La lista de la compra para quitarte la barriga comiendo hidratos", d:"Lo que meto en el carro, pasillo a pasillo, y lo que dejo en la estantería.", tipo:"Lista", dur:"2 min", href:"lista-compra/", ready:true},
+  {t:"Los 4 ejercicios que haría si solo pudiera entrenar 3 horas a la semana", d:"Los 4 ejercicios de fuerza que más rinden si tienes poco tiempo, y cómo hacerlos.", tipo:"Entreno", dur:"3 min", href:"ejercicios/", ready:true},
   {t:"Descubre cuánto podrías comer perdiendo grasa", d:"Si tu metabolismo funcionara bien, y qué errores te mantienen en modo ahorro.", tipo:"Calculadora", dur:"2 min", href:"calculadora-metabolismo/", ready:true},
+  {t:"¿Por qué no pierdes la barriga aunque comas poco?", d:"Descubre si tu cuerpo está en modo ahorro y qué lo está provocando: tu nutrición, tu sueño, tus hormonas, tu estrés o tu entreno.", tipo:"Test", dur:"2 min", href:"modo-ahorro/", ready:true},
   {t:"¿Qué está bajando tu testosterona?", d:"Descubre qué hábitos te la están bajando y por dónde empezar.", tipo:"Test", dur:"2 min", href:"testosterona/", ready:true},
   {t:"¿Tu barriga es grasa o hinchazón?", d:"Descubre qué hay realmente detrás de tu barriga.", tipo:"Test", dur:"2 min", href:"barriga/", ready:true},
-  {t:"¿Cuántos días deberías entrenar?", d:"Y si estás entrenando de más sin darte cuenta.", tipo:"Test", dur:"1 min", href:"entreno/", ready:true},
   {t:"¿Por qué te levantas cansado aunque duermas 8 horas?", d:"Descubre qué le quita la calidad a tu sueño y por dónde empezar.", tipo:"Test", dur:"2 min", href:"descanso/", ready:true},
-  {t:"Deja de despertarte a las 3 de la mañana (guía + vídeo)", d:"Los 4 cambios que hago para dormir del tirón: la luz, cómo ordeno el día, los estimulantes y la cena.", tipo:"Guía", dur:"10 min", href:"sueno/", ready:true},
-  {t:"Empieza antes de enero: tus primeros 7 días para salir del modo ahorro", d:"La primera semana que hago con mis clientes, en 5 cambios y con tu checklist diario.", tipo:"Guía", dur:"5 min", href:"enero/", ready:true},
-  {t:"Las 4 recetas que comería si quisiese quitarme la barriga", d:"Las recetas de mis reels y por qué funcionan: desayuno, bebida del entreno y cena.", tipo:"Recetas", dur:"3 min", href:"receta/", ready:true},
+  {t:"¿Cuántos días deberías entrenar?", d:"Y si estás entrenando de más sin darte cuenta.", tipo:"Test", dur:"1 min", href:"entreno/", ready:true},
   {t:"Revisa tu despensa en 2 minutos", d:"Qué te sobra, qué te falta y tu lista de la compra base.", tipo:"Checklist", dur:"2 min", href:"despensa/", ready:true},
   {t:"Filtro de supermercado", d:"Busca productos de Mercadona y otros súper y descubre cuáles encajan de verdad con tu alimentación.", tipo:"Herramienta", dur:"1 min", href:"https://tu-compra-con-ciencia.lovable.app", ready:true},
-  {t:"Protege tus hormonas", d:"Cómo reducir los disruptores endocrinos de tu día a día: plásticos, cosmética, cocina y agua.", tipo:"Guía", dur:"10 min", href:"hormonas/", ready:true},
-  {t:"Guía para un cabello saludable", d:"Los hábitos y cuidados que de verdad marcan la diferencia en tu pelo.", tipo:"Guía", dur:"10 min", href:"cabello/", ready:true},
+  {t:"Empieza antes de enero: tus primeros 7 días para salir del modo ahorro", d:"La primera semana que hago con mis clientes, en 5 cambios y con tu checklist diario.", tipo:"Guía", dur:"5 min", href:"enero/", ready:true},
   {t:"Vídeo: la glicina", d:"Qué es la glicina y para qué te puede servir.", tipo:"Vídeo", dur:"YouTube", href:"https://youtu.be/yts4vSZKCLY", ready:true},
   /* Bloqueado: cambia el texto de "bloqueo" cuando cambie la condición (ahora: entrar antes de final de año) */
   {t:"App para comer fuera", d:"Qué elegir en cualquier restaurante para seguir avanzando sin agobiarte.", tipo:"Herramienta", dur:"Clientes", bloqueo:"Solo si entras antes de final de año"}
